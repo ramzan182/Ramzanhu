@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M Ramzan Sim Data- Professional Phone Number Lookup</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <i class="fas fa-mobile-alt" style="color: var(--primary-color);"></i>
+                    <span class="gradient-text">Sim Data Pro</span>
+                </div>
+                <div class="nav-actions">
+                    
+                    <a href="https://wa.me/923073757565?text=Hello%20I%20need%20help%20with%20the%20website" class="whatsapp-btn" target="_blank" title="Contact Developer on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Contact Dev</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure & Reliable</span>
+                </div>
+                <h1 class="hero-title">
+                    Advanced Phone Number
+                    <span class="gradient-text">Lookup System</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Professional-grade phone number verification and data retrieval platform
+                </p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Real-time Data</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Secure API</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Instant Results</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-card">
+                    <div class="search-header">
+                        <div class="search-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h2>Phone Number Lookup</h2>
+                        <p>Enter a phone number to retrieve comprehensive information including CNIC, address, and verification details</p>
+                    </div>
+                    <div class="search-tips">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Enter CNIC number or phone number Correctly </span>
+                    </div>
+                    
+                    <form id="searchForm" class="search-form">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone"></i>
+                                <input 
+                                    type="tel" 
+                                    id="phoneNumber" 
+                                    placeholder="Enter phone number Correctly " 
+                                    required
+                                >
+                                <div class="input-border"></div>
+                            </div>
+                            <button type="submit" id="searchBtn" class="search-btn">
+                                <div class="btn-content">
+                                    <i class="fas fa-search"></i>
+                                    <span>Search Now</span>
+                                </div>
+                                <div class="btn-loading" style="display: none;">
+                                    <div class="spinner-small"></div>
+                                    <span>Searching...</span>
+                                </div>
+                            </button>
+                        </div>
+                    </form>
+                    <!-- CNIC Search Form -->
+                    <form id="cnicSearchForm" class="search-form" style="margin-top: 24px;">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fas fa-id-card"></i>
+                                <input 
+                                    type="text" 
+                                    id="cnicNumber" 
+                                    placeholder="Enter CNIC number 13 digits Walid" 
+                                    required
+                                >
+                                <div class="input-border"></div>
+                            </div>
+                            <button type="submit" id="cnicSearchBtn" class="search-btn">
+                                <div class="btn-content">
+                                    <i class="fas fa-search"></i>
+                                    <span>Find by CNIC</span>
+                                </div>
+                                <div class="btn-loading" style="display: none;">
+                                    <div class="spinner-small"></div>
+                                    <span>Searching...</span>
+                                </div>
+                            </button>
+                        </div>
+                       
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="results-title">
+                            <i class="fas fa-list-alt"></i>
+                            <h3>Search Results</h3>
+                        </div>
+                        <button id="clearResults" class="clear-btn">
+                            <i class="fas fa-times"></i>
+                            <span>Clear Results</span>
+                        </button>
+                    </div>
+                    
+                    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                        <div class="spinner-container">
+                            <div class="spinner"></div>
+                        </div>
+                        <p>Processing your request...</p>
+                        <div class="loading-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div id="resultsContent" class="results-content">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Search Error</h3>
+                    <p id="errorMessage"></p>
+                    <button class="retry-btn" onclick="document.getElementById('searchForm').dispatchEvent(new Event('submit'))">
+                        <i class="fas fa-redo"></i>
+                        <span>Try Again</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Sim Data Pro</span>
+                    </div>
+                    <p>Professional phone number lookup and verification service</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="">How it works Tell me more </a>
+                    <a href="https://wa.me/923073757565?text=This%20is%Great%20website" target="_blank">Contact Support</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/923073757565?text=Hello%20I%20need%20help%20with%20the%20website" class="footer-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp Support</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sim Data Pro. All rights reserved. | M Ramzan ✔️ 03481460826</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <div class="toast-message">
+                <h4 class="toast-title"></h4>
+                <p class="toast-description"></p>
+            </div>
+            <button class="toast-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="toast-progress"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
